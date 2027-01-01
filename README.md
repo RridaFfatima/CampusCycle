@@ -85,11 +85,12 @@ CampusCycle/
 │       ├── embeddings.py
 │       ├── retriever.py
 │       └── vector_store.py
-│
-├── frontend/
+│── frontend/
 │   └── src/
 │       ├── App.jsx
 │       ├── main.jsx
+│       ├── Landing_Page.jsx
+│       ├── Landing_Page.css
 │       └── services/
 │           └── api.js
 │
@@ -204,8 +205,30 @@ These metrics help assess prediction error and how well the model explains varia
 - Observed correlations do not establish causation.
 - The dataset represents its original bicycle-sharing system and should not automatically be treated as a direct measure of university-campus demand.
 
-## Project Status
+---
 
-CampusCycle is under active development. Core analytics, prediction and local RAG integration have been implemented. Final validation, documentation improvements, Docker configuration and deployment are part of the remaining work.
+## Visuals
+
+!landing Page](<img width="1387" height="768" alt="Screenshot 2027-01-01 at 10 35 13 PM" src="https://github.com/user-attachments/assets/bd8207ad-dfcd-4d2f-85de-019c03dfaba0" />
+)
+
+![Overview](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 35 37 PM" src="https://github.com/user-attachments/assets/b7c85720-013e-453e-ba94-95f30b704378" />
+)
+
+![Explore Data ](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 06 PM" src="https://github.com/user-attachments/assets/9bb2f27b-18bc-4436-8791-c3cec7ca48a4" />
+)
+
+![Demand Insights](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 25 PM" src="https://github.com/user-attachments/assets/558ff6be-2334-4b5f-a292-dcae09f31716" />
+)
+
+![Demand Insights](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 37 PM" src="https://github.com/user-attachments/assets/edaa62f6-450e-4f7b-8c11-3630a0f9c381" />
+)
+
+![Prediction Studio](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 55 PM" src="https://github.com/user-attachments/assets/dfe28552-a6c1-44ce-ac99-ecae61ed2b7c" />
+)
+
+![AI Assistant](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 37 37 PM" src="https://github.com/user-attachments/assets/e0f2bfb2-43ca-460b-b5b0-0b031191ef27" />
+)
+
 
 **CampusCycle — Data, in Motion.**
