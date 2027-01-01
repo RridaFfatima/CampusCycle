@@ -2086,8 +2086,8 @@ td {
 }
 
 .chat-panel {
-  width: 130%;
-  max-width: 15050px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   min-height: 620px;
 }
