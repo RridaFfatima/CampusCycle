@@ -6,7 +6,7 @@ CampusCycle is a bicycle-sharing analytics platform that explores historical ren
 
 ## Live deployment
 
-- **Web app:** https://claude.ai/chat/a20c1e56-6fd5-3ac4-8a2e-3583d45d94c9 (Vercel)
+- **Web app:** https://campuscycle-backend-rho.vercel.app(Vercel)
 - **API health:** https://campuscycle-production-fc16edaa.up.railway.app/api/health (Railway)
 
 ## Problem statement
