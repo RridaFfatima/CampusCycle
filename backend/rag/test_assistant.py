@@ -1,6 +1,4 @@
-
-from assistant_graph import ask_assistant
-
+from backend.rag.assistant_graph import ask_assistant
 
 questions = [
     "Which hours have the highest average bicycle rental demand?",
@@ -10,9 +8,7 @@ questions = [
     "What is the capital of France?"
 ]
 
-
 for question in questions:
-
     print("\n" + "=" * 70)
     print("QUESTION:", question)
 
