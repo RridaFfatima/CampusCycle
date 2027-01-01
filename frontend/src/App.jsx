@@ -438,7 +438,7 @@ function Explore() {
     try {
       const params = Object.fromEntries(
         Object.entries(next).filter(
-          ([key, value]) => value !== "" && value !== null
+          ([, value]) => value !== "" && value !== null
         )
       );
 
@@ -979,7 +979,7 @@ function Insights() {
 
     try {
       const params = Object.fromEntries(
-        Object.entries(filters).filter(([k, v]) => v !== "")
+        Object.entries(filters).filter(([, v]) => v !== "")
       );
       const { data } = await getInsights(params);
       setInsight(data);
