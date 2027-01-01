@@ -241,3 +241,48 @@ The exploratory analysis identifies several important patterns:
 The analysis is based on historical hourly rental observations. It does not represent live bicycle availability, real-time station capacity or direct university-campus demand.
 
 The findings are descriptive. Correlation and group-average differences do not independently establish causal relationships.
+## Weather Category Interpretation
+
+The dataset uses four weather categories:
+
+- Category 1: Clear, Few clouds, Partly cloudy.
+- Category 2: Mist and Cloudy, Mist and Broken clouds, Mist and Few clouds, Mist.
+- Category 3: Light Snow, Light Rain and Thunderstorm, Light Rain and Scattered clouds.
+- Category 4: Heavy Rain, Ice Pallets, Thunderstorm and Mist, Snow and Fog.
+
+Weather category 4 represents severe weather conditions, including heavy rain, ice pallets, thunderstorms with mist, and snow with fog.
+
+Category 4 has very few observations in the dataset. Its average rental demand should therefore be interpreted cautiously.
+
+## CampusCycle Project Scope and Limitations
+
+CampusCycle analyses historical hourly bicycle rental demand using the Bike Sharing Demand dataset.
+
+The project provides:
+- Historical bicycle rental demand analysis.
+- Exploratory data analysis and visualizations.
+- Demand comparisons across hours, weekdays, months, seasons and weather conditions.
+- Machine-learning-based demand prediction.
+- A knowledge-based assistant for questions about the project and its findings.
+
+The project does not provide:
+- Live bicycle availability.
+- Real-time bicycle location tracking.
+- Live station capacity.
+- Direct university-campus bicycle demand monitoring.
+
+The results describe the historical dataset and should not automatically be generalized to other locations or current bicycle-sharing systems.
+
+## Interpretation of EDA Findings
+
+The reported averages and correlations describe patterns observed in the historical dataset.
+
+They do not independently establish causal relationships.
+
+For example:
+- Higher temperature is associated with higher rental counts.
+- Higher humidity is associated with lower rental counts.
+- Clear weather has the highest average rental demand.
+- Fall has the highest average seasonal demand.
+
+These findings should be interpreted as descriptive statistical relationships rather than proof that individual factors directly cause changes in bicycle rental demand.
