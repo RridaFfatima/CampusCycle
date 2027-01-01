@@ -2,212 +2,137 @@
 
 **Understand demand. Explore patterns. Predict smarter.**
 
-CampusCycle is an end-to-end bicycle-sharing analytics platform that explores historical rental demand, identifies patterns in time and weather conditions, and estimates bicycle rental demand using machine learning.
+CampusCycle is a bicycle-sharing analytics platform that explores historical rental demand, estimates hourly rentals with machine learning, and answers questions about the project through a retrieval-based assistant.
 
-The platform combines an interactive React dashboard, a Python-based analytics and prediction backend, and a domain-specific Retrieval-Augmented Generation (RAG) assistant to make bicycle-sharing data easier to explore and understand.
+## Live deployment
 
-## Project Overview
+- **Web app:** `ADD-YOUR-VERCEL-URL` (Vercel)
+- **API health:** https://campuscycle-production-fc16edaa.up.railway.app/api/health (Railway)
 
-Bicycle-sharing demand changes with time, weather, seasonality and calendar conditions. Understanding these patterns can help operators make more informed planning decisions.
+## Problem statement
 
-CampusCycle uses historical bicycle-sharing data to:
-- Explore rental demand across different time periods.
-- Analyse relationships between weather conditions and rentals.
-- Estimate hourly rental demand using machine learning.
-- Compare predictions under different scenarios.
-- Answer domain-specific questions using retrieved knowledge and source references.
+Bicycle-sharing demand changes with the hour, weather, season and calendar. Operators need to understand these patterns to plan ahead. CampusCycle explores them in historical data and estimates hourly demand for a chosen scenario.
 
-**Note:** CampusCycle analyses historical rental data. Its predictions are model estimates, not live bicycle availability or real-time operational forecasts.
-
-## Key Features
-
-### 1. Interactive Analytics Dashboard
-- Overview KPIs and demand summaries.
-- Hourly, weekday, monthly and seasonal demand analysis.
-- Weather and working-day comparisons.
-- Demand heatmaps.
-- Interactive charts and detailed data exploration.
-
-### 2. Exploratory Data Analysis
-- Data inspection and preprocessing using Pandas and NumPy.
-- Time-based feature engineering.
-- Rental distribution and outlier analysis.
-- Correlation analysis and grouped summaries.
-- Visualizations using Matplotlib and Seaborn.
-
-### 3. Machine Learning
-- Linear Regression as an interpretable baseline.
-- Numerical and categorical feature preprocessing.
-- Chronological train/test split.
-- Model evaluation using MAE, RMSE and R².
-- Hourly demand estimation for selected scenarios.
-
-### 4. RAG-Based Knowledge Assistant
-- Document loading and text chunking with LangChain.
-- Semantic embeddings using FastEmbed.
-- FAISS vector similarity search.
-- LangGraph-based question routing and evidence evaluation.
-- Query rewriting when retrieved evidence is insufficient.
-- Answers accompanied by source references and excerpts.
-
-The current assistant uses evidence-grounded deterministic/extractive responses rather than claiming unrestricted generative AI capabilities.
-
-## Technology Stack
-
-| Area | Technologies |
-|---|---|
-| Programming | Python |
-| Data processing | Pandas, NumPy |
-| Data visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Backend | FastAPI |
-| Frontend | React, Recharts |
-| RAG Framework | LangChain, LangGraph |
-| Embeddings | FastEmbed |
-| Vector Database | FAISS |
-| Version Control | Git, GitHub |
-| Deployment target | Render |
-| Containerization | Docker |
-
-## Project Architecture
-
-```text
-CampusCycle/
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   └── additional_routes.py
-│   │
-│   └── rag/
-│       ├── assistant_graph.py
-│       ├── document_processor.py
-│       ├── embeddings.py
-│       ├── retriever.py
-│       └── vector_store.py
-│── frontend/
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       ├── Landing_Page.jsx
-│       ├── Landing_Page.css
-│       └── services/
-│           └── api.js
-│
-├── notebooks/
-│   ├── exploratory_data_analysis.ipynb
-│   └── machine_learning.ipynb
-│
-├── rag/
-│   └── documents/
-│       ├── bike_sharing_data_dictionary.md
-│       ├── campuscycle_methodology.md
-│       └── demand_patterns.md
-│
-├── data/
-│
-└── README.md
-```
-
-*The structure above describes the main project components; additional files may exist.*
+It analyses historical data only. It does not show live bicycle or station availability.
 
 ## Dataset
 
-**Bike Sharing Demand — Kaggle**
+[Bike Sharing Demand (Kaggle)](https://www.kaggle.com/c/bike-sharing-demand): 10,886 hourly records from 2011–2012 in `data/train.csv`. The target is `count`. `casual` and `registered` are excluded from the model because they add up to `count`.
 
-The project uses historical bicycle-sharing rental observations containing variables related to:
-- Date and time
-- Season and calendar information
-- Weather conditions
-- Temperature and humidity
-- Wind speed
-- Rental counts
+## Features
 
-The target variable is the total rental count. The `casual` and `registered` columns are excluded from model predictors to avoid target leakage because their sum defines the total count.
+- **Dashboard:** key figures and demand by hour, weekday, month, season and weather.
+- **Explore Data:** search, filter, sort and export records.
+- **Demand Insights:** filtered summaries and a weekday-by-hour heatmap.
+- **Prediction Studio:** hourly rental estimate for selected conditions.
+- **AI Assistant:** answers from the project documents, with sources.
 
-Dataset source: https://www.kaggle.com/c/bike-sharing-demand
+## Architecture
 
-## Getting Started
+```text
+React + Vite (Vercel) --HTTP/JSON--> FastAPI (Railway)
+                                       |-- Pandas analytics  <- data/train.csv
+                                       |-- Linear Regression <- campuscycle_model.pkl
+                                       `-- LangGraph + FAISS <- rag/documents/
+```
 
-### Prerequisites
-- Python 3.12
-- Node.js and npm
-- Git
+The assistant uses FastEmbed (`BAAI/bge-small-en-v1.5`) for retrieval. It returns prepared or extracted text, not text written by a language model.
 
-### 1. Clone the repository
+| Folder / file | Contents |
+|---|---|
+| `backend/app/` | FastAPI application |
+| `backend/rag/` | Retrieval assistant and FAISS index |
+| `frontend/` | React application |
+| `notebooks/` | Data cleaning, EDA and modelling |
+| `rag/documents/` | Knowledge base |
+| `docs/` | Project report and evaluation output |
+| `app.py` | Backend entry point for deployment |
+
+## Setup
+
+Requires Python 3.12, Node.js 22 and Git. Run from the repository root.
+
+### Backend
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/RridaFfatima/CampusCycle.git
 cd CampusCycle
-```
-
-### 2. Set up the backend
-
-```bash
-cd backend
 python -m venv .venv
-```
-
-Activate the environment and install dependencies:
-
-```bash
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+uvicorn app:app --reload
 ```
 
-Run the FastAPI application from the appropriate application directory:
+The API runs at `http://127.0.0.1:8000`. The first assistant question downloads the embedding model.
 
-```bash
-cd app
-python -m uvicorn main:app --reload
-```
-
-Backend API: `http://127.0.0.1:8000`
-
-API documentation: `http://127.0.0.1:8000/docs`
-
-### 3. Set up the frontend
-
-Open another terminal:
+### Frontend (second terminal)
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Configure the frontend API URL using a `.env` file when necessary:
+The app runs at `http://localhost:5173`.
 
-```env
-VITE_API_URL=http://127.0.0.1:8000/api
+### Environment variables
+
+| Variable | Where | Value |
+|---|---|---|
+| `VITE_API_URL` | Frontend | Backend URL ending in `/api` (see `frontend/.env.example`) |
+| `ALLOWED_ORIGINS` | Backend | Comma-separated frontend URLs; defaults to localhost |
+
+### Rebuild the assistant index
+
+After editing `rag/documents/`:
+
+```bash
+python -c "from backend.rag.vector_store import create_vector_store; create_vector_store()"
 ```
 
-### 4. RAG knowledge base
+## API
 
-The RAG assistant uses the documents in `rag/documents/` to construct its searchable knowledge base.
+Interactive documentation is at `/docs`.
 
-The FAISS index must be available at the configured index location. If it is not included or available, generate it using the project's vector-store creation workflow.
+| Method and path | Purpose |
+|---|---|
+| `GET /api/health` | Service status |
+| `GET /api/summary` | Key figures |
+| `GET /api/analytics/{name}` | `hourly`, `weekday`, `monthly`, `season`, `weather`, `workingday`, `heatmap`, `temperature`, `humidity`, `monthly-season`, `correlation` |
+| `GET /api/records` | Filtered, paginated records |
+| `GET /api/insights` | Summary for selected filters |
+| `GET /api/model/evaluation` | Test metrics |
+| `GET /api/model/feature-influence` | Model coefficients |
+| `POST /api/predict` | Demand estimate |
+| `POST /api/assistant/ask` | Ask the assistant |
 
-## Evaluation Metrics
+Example prediction body for `POST /api/predict`:
 
-The Linear Regression model is evaluated using:
+```json
+{"datetime": "2012-06-15T17:00:00", "season": 2, "holiday": 0, "workingday": 1,
+ "weather": 1, "temp": 28, "atemp": 31, "humidity": 50, "windspeed": 10}
+```
 
-- **MAE:** Mean Absolute Error
-- **RMSE:** Root Mean Squared Error
-- **R²:** Coefficient of Determination
+## Evaluation results
 
-These metrics help assess prediction error and how well the model explains variation in rental demand.
+Linear Regression, chronological 80/20 holdout (8,708 training and 2,178 test records). Saved in [`docs/model_evaluation.json`](docs/model_evaluation.json).
 
-## Project Limitations
+| MAE | RMSE | R² |
+|---|---|---|
+| 98.38 rentals | 131.27 rentals | 0.636 |
 
-- Historical data does not provide real-time station availability.
-- Predictions depend on the patterns represented in the training data.
-- Linear Regression may underfit complex nonlinear relationships.
-- Observed correlations do not establish causation.
-- The dataset represents its original bicycle-sharing system and should not automatically be treated as a direct measure of university-campus demand.
+See the [project report](docs/project_report.md).
 
----
+## Limitations
 
-## Visuals
+- Predictions are estimates from past patterns, not guarantees.
+- Linear Regression misses some nonlinear relationships.
+- Correlation does not establish causation.
+- The data comes from a city bike-share system, not a university campus.
+
+## Development workflow
+
+`main` holds stable work. Separate tasks used branches such as `feature/eda`, `feature/cleaning`, `feature/model`, `feature/rag`, `feature/backend` and `frontend`.
 
 ## Screenshots
 
@@ -231,8 +156,5 @@ These metrics help assess prediction error and how well the model explains varia
 
 ### 7. AI Assistant
 <img width="100%" src="https://github.com/user-attachments/assets/e0f2bfb2-43ca-460b-b5b0-0b031191ef27" alt="AI Assistant">
-
-
-
 
 **CampusCycle — Data, in Motion.**
