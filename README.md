@@ -209,26 +209,30 @@ These metrics help assess prediction error and how well the model explains varia
 
 ## Visuals
 
-!landing Page](<img width="1387" height="768" alt="Screenshot 2027-01-01 at 10 35 13 PM" src="https://github.com/user-attachments/assets/bd8207ad-dfcd-4d2f-85de-019c03dfaba0" />
-)
+## Screenshots
 
-![Overview](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 35 37 PM" src="https://github.com/user-attachments/assets/b7c85720-013e-453e-ba94-95f30b704378" />
-)
+### 1. Landing Page
+<img width="100%" src="https://github.com/user-attachments/assets/bd8207ad-dfcd-4d2f-85de-019c03dfaba0" alt="Landing Page">
 
-![Explore Data ](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 06 PM" src="https://github.com/user-attachments/assets/9bb2f27b-18bc-4436-8791-c3cec7ca48a4" />
-)
+### 2. Dashboard Overview
+<img width="100%" src="https://github.com/user-attachments/assets/b7c85720-013e-453e-ba94-95f30b704378" alt="Dashboard Overview">
 
-![Demand Insights](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 25 PM" src="https://github.com/user-attachments/assets/558ff6be-2334-4b5f-a292-dcae09f31716" />
-)
+### 3. Explore Data
+<img width="100%" src="https://github.com/user-attachments/assets/9bb2f27b-18bc-4436-8791-c3cec7ca48a4" alt="Explore Data">
 
-![Demand Insights](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 37 PM" src="https://github.com/user-attachments/assets/edaa62f6-450e-4f7b-8c11-3630a0f9c381" />
-)
+### 4. Demand Insights
+<img width="100%" src="https://github.com/user-attachments/assets/558ff6be-2334-4b5f-a292-dcae09f31716" alt="Demand Insights">
 
-![Prediction Studio](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 36 55 PM" src="https://github.com/user-attachments/assets/dfe28552-a6c1-44ce-ac99-ecae61ed2b7c" />
-)
+### 5. Demand Analysis
+<img width="100%" src="https://github.com/user-attachments/assets/edaa62f6-450e-4f7b-8c11-3630a0f9c381" alt="Demand Analysis">
 
-![AI Assistant](<img width="1387" height="821" alt="Screenshot 2027-01-01 at 10 37 37 PM" src="https://github.com/user-attachments/assets/e0f2bfb2-43ca-460b-b5b0-0b031191ef27" />
-)
+### 6. Prediction Studio
+<img width="100%" src="https://github.com/user-attachments/assets/dfe28552-a6c1-44ce-ac99-ecae61ed2b7c" alt="Prediction Studio">
+
+### 7. AI Assistant
+<img width="100%" src="https://github.com/user-attachments/assets/e0f2bfb2-43ca-460b-b5b0-0b031191ef27" alt="AI Assistant">
+
+
 
 
 **CampusCycle — Data, in Motion.**
