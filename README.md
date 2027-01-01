@@ -122,7 +122,15 @@ Linear Regression, chronological 80/20 holdout (8,708 training and 2,178 test re
 | 98.38 rentals | 131.27 rentals | 0.636 |
 
 See the [project report](docs/project_report.md).
+## Docker (untested)
 
+The repository includes `backend/Dockerfile`, `frontend/Dockerfile` and `docker-compose.yml` to containerize the application.
+
+These files have not been built or tested. The development machine runs macOS 12.7.6, and the Docker Desktop version offered for download requires macOS 14.0 or later.
+
+Intended command:
+
+    docker compose up --build
 ## Limitations
 
 - Predictions are estimates from past patterns, not guarantees.
