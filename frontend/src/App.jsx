@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, Database, ChartNoAxesCombined, BrainCircuit, Bot,
@@ -18,6 +17,10 @@ import {
 } from "./services/api";
 import "./index.css";
 import "./App.css";
+import LandingPage from "./LandingPage";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 const NAV = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "explore", label: "Explore Data", icon: Database },
@@ -63,6 +66,86 @@ const fmt = (v) =>
 
 const fmt2 = (v) =>
   Number(v || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+const formatDate = (value) => {
+  if (!value) return "Unavailable";
+
+  const date = new Date(`${String(value).slice(0, 10)}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value).slice(0, 10);
+  }
+
+  return date.toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+};
+
+/*
+  The weekday endpoint provides average demand for individual days.
+  We combine Monday-Friday into Weekday and Saturday-Sunday into Weekend.
+
+  This is deliberately separate from the workingday endpoint because
+  non-working days can also include public holidays.
+*/
+function getWeekdayWeekendComparison(weekdays = []) {
+  const dayNames = {
+    monday: "weekday",
+    tuesday: "weekday",
+    wednesday: "weekday",
+    thursday: "weekday",
+    friday: "weekday",
+    saturday: "weekend",
+    sunday: "weekend"
+  };
+
+  const numericDays = {
+    0: "weekday",
+    1: "weekday",
+    2: "weekday",
+    3: "weekday",
+    4: "weekday",
+    5: "weekend",
+    6: "weekend"
+  };
+
+  const groups = {
+    Weekday: [],
+    Weekend: []
+  };
+
+  weekdays.forEach((item) => {
+    const rawDay = item.day ?? item.weekday ?? item.day_name;
+    const day = String(rawDay ?? "").trim().toLowerCase();
+
+    let group = dayNames[day];
+
+    if (!group && day !== "") {
+      const numericDay = Number(day);
+      if (Number.isInteger(numericDay)) {
+        group = numericDays[numericDay];
+      }
+    }
+
+    if (!group) return;
+
+    const value = Number(item.count ?? item.mean ?? item.average ?? 0);
+
+    if (Number.isFinite(value)) {
+      groups[group === "weekday" ? "Weekday" : "Weekend"].push(value);
+    }
+  });
+
+  return ["Weekday", "Weekend"]
+    .filter((name) => groups[name].length > 0)
+    .map((name) => ({
+      day_type: name,
+      count: groups[name].reduce((total, value) => total + value, 0) /
+        groups[name].length
+    }));
+}
 
 function SectionTitle({ eyebrow, title, description, action }) {
   return (
@@ -167,6 +250,9 @@ function Overview({ data, onRefresh, health }) {
     label: `${String(x.month).padStart(2, "0")}/${String(x.year).slice(-2)}`
   }));
 
+  const dateStart = summary.date_coverage?.start;
+  const dateEnd = summary.date_coverage?.end;
+
   return (
     <>
       <header className="masthead">
@@ -192,7 +278,6 @@ function Overview({ data, onRefresh, health }) {
         <div className="masthead-mark">CC<div /></div>
       </header>
 
-
       <div className="section-kicker"><span>01</span> THE BIG PICTURE</div>
 
       <div className="stats-grid">
@@ -205,6 +290,27 @@ function Overview({ data, onRefresh, health }) {
         <Stat label="Peak hour" value={summary.peak_hour_label}
           detail="Highest average hourly demand" icon={Clock3} />
       </div>
+
+      <Panel
+        title="Dataset coverage"
+        subtitle="The historical period represented in the analysed dataset."
+        tag="DATE RANGE"
+        className="date-coverage-panel"
+      >
+        <div className="date-coverage-content">
+          <div className="date-coverage-item">
+            <span>FIRST OBSERVATION</span>
+            <strong>{formatDate(dateStart)}</strong>
+          </div>
+
+          <div className="date-coverage-divider" />
+
+          <div className="date-coverage-item">
+            <span>LAST OBSERVATION</span>
+            <strong>{formatDate(dateEnd)}</strong>
+          </div>
+        </div>
+      </Panel>
 
       <div className="overview-grid">
         <div className="overview-intro">
@@ -294,7 +400,6 @@ function Chart({ data = [], x, y, type = "bar", xFormat, interval = 0, height = 
     </div>
   );
 }
-
 
 function Explore() {
   const [filters, setFilters] = useState({
@@ -562,7 +667,7 @@ function Explore() {
 
       <Panel
         title="Filter the dataset"
-        subtitle="Explore observations within the available dataset."
+        subtitle={`Dataset coverage: ${formatDate(dateCoverage.start)} — ${formatDate(dateCoverage.end)}. Explore observations within this period.`}
         tag={`${fmt(result.total)} MATCHING RECORDS`}
       >
         <div className="filters-grid">
@@ -895,6 +1000,8 @@ function Insights() {
     )
   }));
 
+  const weekdayWeekendData = getWeekdayWeekendComparison(all.weekdays);
+
   return (
     <>
       <SectionTitle eyebrow="DEMAND INTELLIGENCE / 03"
@@ -971,6 +1078,33 @@ function Insights() {
       </Panel>
 
       <div className="two-col">
+        <Panel
+          title="Weekdays vs weekends"
+          subtitle="Comparison of average hourly rentals across Monday-Friday and Saturday-Sunday."
+          tag="WEEKEND COMPARISON"
+        >
+          {weekdayWeekendData.length > 0 ? (
+            <Chart
+              data={weekdayWeekendData}
+              x="day_type"
+              y="count"
+              type="bar"
+            />
+          ) : (
+            <div className="empty-state">
+              Weekday and weekend comparison is unavailable. Check the format
+              returned by the weekday analytics endpoint.
+            </div>
+          )}
+        </Panel>
+
+        <Panel title="Working and non-working days"
+          subtitle="Average hourly rentals by day type" tag="DAY TYPE">
+          <Chart data={all.working} x="day_type" y="count" type="bar" />
+        </Panel>
+      </div>
+
+      <div className="two-col">
         <Panel title="Demand by season"
           subtitle="Mean hourly rentals by season" tag="SEASON">
           <Chart data={all.season} x="season_name" y="mean" type="bar" />
@@ -994,23 +1128,16 @@ function Insights() {
         </Panel>
       </div>
 
-      <div className="two-col">
-        <Panel title="Working and non-working days"
-          subtitle="Average hourly rentals by day type" tag="DAY TYPE">
-          <Chart data={all.working} x="day_type" y="count" type="bar" />
-        </Panel>
-
-        <Panel title="Monthly seasonal trend"
-          subtitle="Seasonal average demand over the observed months" tag="MONTH × SEASON">
-          <Chart
-            data={all.monthlySeason.map(x => ({
-              ...x,
-              label: `${String(x.month).padStart(2, "0")}/${String(x.year).slice(-2)} · S${x.season}`
-            }))}
-            x="label" y="count" type="line" interval={3}
-          />
-        </Panel>
-      </div>
+      <Panel title="Monthly seasonal trend"
+        subtitle="Seasonal average demand over the observed months" tag="MONTH × SEASON">
+        <Chart
+          data={all.monthlySeason.map(x => ({
+            ...x,
+            label: `${String(x.month).padStart(2, "0")}/${String(x.year).slice(-2)} · S${x.season}`
+          }))}
+          x="label" y="count" type="line" interval={3}
+        />
+      </Panel>
 
       <Panel title="Correlation matrix"
         subtitle="Pearson correlation between numerical variables. Correlation does not imply causation."
@@ -1031,7 +1158,7 @@ function Insights() {
                   {all.corr.labels.map(x => (
                     <td key={x}
                       style={{
-                        background: `rgba(169,187,221,${Math.abs(row[x]) * 0.48})`
+                        background: `color-mix(in srgb, var(${row[x] < 0 ? "--chart-highlight" : "--accent"}) ${Math.round(Math.abs(row[x]) * 60)}%, var(--panel2))`
                       }}>
                       {row[x].toFixed(2)}
                     </td>
@@ -1224,7 +1351,6 @@ function Prediction() {
   );
 }
 
-
 function Assistant() {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
@@ -1326,7 +1452,13 @@ function Assistant() {
                   </div>
 
                   <div className="message-content">
-                    {m.content}
+                    {m.role === "assistant" ? (
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {m.content || ""}
+                      </ReactMarkdown>
+                    ) : (
+                      m.content
+                    )}
                   </div>
 
                   {m.sources?.length > 0 && (
@@ -1338,9 +1470,12 @@ function Assistant() {
 
                       {m.sources.map((s, j) => (
                         <details key={j}>
-                          <summary>
-                            {s.filename} — {s.section || s.heading}
-                          </summary>                          <p>{s.excerpt}</p>
+                          <summary>{s.heading || `Source ${j + 1}`}<small>{s.source} · show details</small></summary>
+                          <div className="source-excerpt">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {s.detail || s.excerpt || ""}
+                            </ReactMarkdown>
+                          </div>
                         </details>
                       ))}
                     </div>
@@ -1393,7 +1528,6 @@ function Assistant() {
   );
 }
 
-
 export default function App() {
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem("campuscycle-theme");
@@ -1416,6 +1550,7 @@ export default function App() {
   }, [theme]);
 
   const [page, setPage] = useState("overview");
+  const [showLanding, setShowLanding] = useState(true);
   const [health, setHealth] = useState(false);
 
   const [dashboard, setDashboard] = useState({
@@ -1466,10 +1601,14 @@ export default function App() {
 
   const ActiveIcon = NAV.find(x => x.id === page)?.icon || LayoutDashboard;
 
+  if (showLanding) {
+    return <LandingPage theme={theme} setTheme={setTheme} onEnter={() => setShowLanding(false)} />;
+  }
+
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <div className="brand">
+        <div className="brand" role="button" tabIndex={0} title="Back to home" style={{ cursor: "pointer" }} onClick={() => setShowLanding(true)} onKeyDown={e => e.key === "Enter" && setShowLanding(true)}>
           <div className="brand-icon"><Bike size={22} /></div>
           <div>
             <b>CampusCycle<span>.</span></b>
@@ -1491,6 +1630,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+
         <div className="theme-picker">
           <p className="theme-label">APPEARANCE</p>
 
@@ -1514,6 +1654,7 @@ export default function App() {
             </button>
           ))}
         </div>
+
         <div className="sidebar-bottom">
           <div className="sidebar-note">
             <span>✳</span>
