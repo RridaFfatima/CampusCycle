@@ -1,5 +1,4 @@
-
-from vector_store import create_vector_store
+from backend.rag.vector_store import create_vector_store
 
 vector_store = create_vector_store()
 
@@ -13,7 +12,6 @@ questions = [
 ]
 
 for question in questions:
-
     print("\n" + "=" * 70)
     print("QUESTION:", question)
 
@@ -23,7 +21,6 @@ for question in questions:
     )
 
     for i, (document, score) in enumerate(results):
-
         print("\nResult:", i + 1)
         print("Source:", document.metadata["source"])
         print("Distance:", round(float(score), 4))
