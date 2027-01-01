@@ -192,7 +192,7 @@ function Overview({ data, onRefresh, health }) {
         <div className="masthead-mark">CC<div /></div>
       </header>
 
-      
+
       <div className="section-kicker"><span>01</span> THE BIG PICTURE</div>
 
       <div className="stats-grid">
@@ -802,7 +802,8 @@ function Heatmap({ data }) {
                 <div key={j} className="heat-cell"
                   title={`${dayNames[i]} ${j}:00 · ${fmt2(v)} average rentals`}
                   style={{
-                  background: `color-mix(in srgb, var(--chart-primary) ${Math.round((0.07 + 0.88 * (v / max)) * 100)}%, var(--panel2))`                  }}
+                    background: `color-mix(in srgb, var(--chart-primary) ${Math.round((0.07 + 0.88 * (v / max)) * 100)}%, var(--panel2))`
+                  }}
                 />
               ))}
             </div>
@@ -1337,8 +1338,9 @@ function Assistant() {
 
                       {m.sources.map((s, j) => (
                         <details key={j}>
-                          <summary>{s.source}</summary>
-                          <p>{s.excerpt}</p>
+                          <summary>
+                            {s.filename} — {s.section || s.heading}
+                          </summary>                          <p>{s.excerpt}</p>
                         </details>
                       ))}
                     </div>
@@ -1394,19 +1396,19 @@ function Assistant() {
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-  const savedTheme = localStorage.getItem("campuscycle-theme");
+    const savedTheme = localStorage.getItem("campuscycle-theme");
 
-  const allowedThemes = [
-    "lunar-blue",
-    "midnight-burgundy",
-    "forest-green",
-    "chocolate-brown"
-  ];
+    const allowedThemes = [
+      "lunar-blue",
+      "midnight-burgundy",
+      "forest-green",
+      "chocolate-brown"
+    ];
 
-  return allowedThemes.includes(savedTheme)
-    ? savedTheme
-    : "lunar-blue";
-});
+    return allowedThemes.includes(savedTheme)
+      ? savedTheme
+      : "lunar-blue";
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1489,29 +1491,29 @@ export default function App() {
             </button>
           ))}
         </nav>
-<div className="theme-picker">
-  <p className="theme-label">APPEARANCE</p>
+        <div className="theme-picker">
+          <p className="theme-label">APPEARANCE</p>
 
-  {[
-    { id: "lunar-blue", name: "Lunar Blue", color: "#A9BBDD" },
-{ id: "midnight-burgundy", name: "Burgundy", color: "#B88C96" },
-    { id: "forest-green", name: "Forest Green", color: "#819B83" },
-    { id: "chocolate-brown", name: "Chocolate Brown", color: "#A47C5D" }
-  ].map((item) => (
-    <button
-      key={item.id}
-      className={`theme-option ${theme === item.id ? "active" : ""}`}
-      onClick={() => setTheme(item.id)}
-    >
-      <span
-        className="theme-swatch"
-        style={{ background: item.color }}
-      />
-      <span>{item.name}</span>
-      {theme === item.id && <span className="theme-check">✓</span>}
-    </button>
-  ))}
-</div>
+          {[
+            { id: "lunar-blue", name: "Lunar Blue", color: "#A9BBDD" },
+            { id: "midnight-burgundy", name: "Burgundy", color: "#B88C96" },
+            { id: "forest-green", name: "Forest Green", color: "#819B83" },
+            { id: "chocolate-brown", name: "Chocolate Brown", color: "#A47C5D" }
+          ].map((item) => (
+            <button
+              key={item.id}
+              className={`theme-option ${theme === item.id ? "active" : ""}`}
+              onClick={() => setTheme(item.id)}
+            >
+              <span
+                className="theme-swatch"
+                style={{ background: item.color }}
+              />
+              <span>{item.name}</span>
+              {theme === item.id && <span className="theme-check">✓</span>}
+            </button>
+          ))}
+        </div>
         <div className="sidebar-bottom">
           <div className="sidebar-note">
             <span>✳</span>
